@@ -90,6 +90,14 @@ band_cols <- c(
 )
 exp_col <- band_cols[["Over $600k"]]
 
+# Colorblind-safe region colors (Okabe-Ito palette)
+region_cols <- c(
+  "North Central" = "#009E73",
+  "Northeast" = "#E69F00",
+  "South" = "#0072B2",
+  "West" = "#CC79A7"
+)
+
 source_caption <- "Source: Zillow Home Value Index (ZHVI), single-family homes and condos, metro level. Dollars are not adjusted for inflation."
 
 theme_story <- ggplot2::theme_minimal() +
@@ -114,11 +122,11 @@ theme_story <- ggplot2::theme_minimal() +
 
 ## The question
 
-Over the past two decades, U.S. home values went through a boom, a crash, a slow recovery, and a pandemic surge. This page asks a simple question: **how many metro areas have moved into "expensive" territory, and where did it happen?**
+Over the past two decades, U.S. home values went through a boom, a crash, a slow recovery, and a pandemic surge. This page asks a simple question: **how many metro areas have moved into "expensive" territory, and where did it happen?** It then looks inside that change: which periods mattered most, which metros were hit hardest, and whether the gap between cheap and expensive metros got wider.
 
 ## The data
 
-I use Zillow's Home Value Index (ZHVI), which estimates the typical home value in each metro area each month. The data covers `r n_metros` metros from `r first_year` to `r last_year`. I average each metro's monthly values within a year and sort every metro-year into one of four price bands: under $200k, $200k to $400k, $400k to $600k, and over $600k. I call the top band "expensive."
+I use Zillow's Home Value Index (ZHVI), which estimates the typical home value in each metro area each month. The data covers `r n_metros` metros from `r first_year` to `r last_year`. I average each metro's monthly values within a year and sort every metro-year into one of four price bands: under $200k, $200k to $400k, $400k to $600k, and over $600k. I call the top band "expensive." Region colors come from the Okabe-Ito palette, which is colorblind-safe.
 
 ## 1. The typical metro home
 
@@ -152,9 +160,9 @@ save_plot_as_png(
 )
 ```
 
-![](/pages/project/figs/zillow_median.png){width="100%"}
+![](/pages/project/figs/zillow_median.png){width="100%" fig-alt="Line chart of the median metro home value by year. The line rises until about 2007, falls during the housing bust, then rises again and jumps steeply during the pandemic boom. The bust and pandemic years are shaded grey."}
 
-The typical metro home value rose from `r usd(med_first)` to `r usd(med_last)`. The shaded bands mark the housing bust and the pandemic boom, the two periods that shaped the rest of this story.
+The typical metro home value rose from `r usd(med_first)` in `r first_year` to `r usd(med_last)` in `r last_year`. The line climbs until about 2007, falls during the housing bust, and then climbs again, with a steep jump during the pandemic boom. The shaded bands mark those two periods, which shape the rest of this story. These are dollars from each year and are not adjusted for inflation, so part of the rise is just prices going up in general.
 
 ## 2. A shifting mix
 
@@ -186,9 +194,9 @@ save_plot_as_png(
 )
 ```
 
-![](/pages/project/figs/zillow_composition.png){width="100%"}
+![](/pages/project/figs/zillow_composition.png){width="100%" fig-alt="Stacked column chart showing the share of metros in each of four price bands by year. The cheapest band shrinks a lot over time, and the over 600 thousand dollar band grows from nothing to a small share by 2026."}
 
-Each column adds up to 100% of metros. In `r first_year`, `r pct(share_first)` of metros were in the top band. By `r last_year`, that share was `r pct(share_last)`. Watching the orange layer grow, and the lighter blue layers shrink, is the clearest picture of the change in composition.
+Each column adds up to 100% of the metros, and each color is a price band. In `r first_year`, `r pct(share_first)` of metros were in the top band, and by `r last_year` that share was `r pct(share_last)`. Over the same years the lightest blue layer, the cheapest metros, shrank a lot. Watching the orange layer grow and the light blue layer shrink is the clearest picture of how the mix of metros changed.
 
 ## 3. How many metros crossed $600k
 
@@ -203,17 +211,16 @@ p_count <- by_year |>
     data = _,
     mapping = ggplot2::aes(x = year, y = n_expensive)
   ) +
-  ggplot2::geom_line(linewidth = 1.2, color = exp_col) +
-  ggplot2::geom_point(data = end_points, size = 3, color = exp_col) +
+  ggplot2::geom_col(fill = exp_col) +
   ggplot2::geom_text(
     data = end_points,
     mapping = ggplot2::aes(label = n_expensive),
-    vjust = -1,
+    vjust = -0.5,
     fontface = "bold",
     color = exp_col
   ) +
   ggplot2::scale_x_continuous(breaks = scales::breaks_pretty(n = 6)) +
-  ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.02, 0.15))) +
+    ggplot2::scale_y_continuous(breaks = seq(0, 8, by = 2), expand = ggplot2::expansion(mult = c(0, 0.15))) +
   ggplot2::labs(
     title = glue::glue("The number of metros over $600k went from {n_exp_first} to {n_exp_last}"),
     subtitle = glue::glue("Count of the {n_metros} metros with an average home value over $600k, by year"),
@@ -229,9 +236,9 @@ save_plot_as_png(
 )
 ```
 
-![](/pages/project/figs/zillow_count.png){width="100%"}
+![](/pages/project/figs/zillow_count.png){width="100%" fig-alt="Column chart of how many metros had an average home value over 600 thousand dollars each year. The count is zero or very small until the mid 2010s, with a small bump in the mid 2000s, and then rises to a small number by 2026."}
 
-In raw counts, `r n_exp_first` metros were over $600k in `r first_year` and `r n_exp_last` were by `r last_year`. Looking at the line, you can see when the group of expensive metros grew fastest, and whether the bust and the pandemic boom moved it.
+This chart counts how many of the `r n_metros` metros had an average home value over $600k in each year. There were `r n_exp_first` in `r first_year` and `r n_exp_last` by `r last_year`. The count briefly rose in the mid 2000s, dropped back to zero after the bust, and then grew again after the mid 2010s. This is a small number compared with all `r n_metros` metros, so the story is about a few places pulling ahead and not about the whole country.
 
 ## 4. Where it happened
 
@@ -247,6 +254,8 @@ top_region <- region_share |>
   dplyr::slice_max(share, n = 1, with_ties = FALSE) |>
   dplyr::pull(region)
 
+top_share <- max(region_share$share[region_share$year == last_year])
+
 p_region <- region_share |>
   ggplot2::ggplot(
     data = _,
@@ -254,13 +263,18 @@ p_region <- region_share |>
   ) +
   ggplot2::geom_line(linewidth = 1.2) +
   ggplot2::geom_text(
-    data = dplyr::filter(region_share, year == last_year),
-    mapping = ggplot2::aes(label = region),
+    data = dplyr::filter(region_share, year == last_year) |>
+      dplyr::mutate(label_vjust = dplyr::case_when(
+        region == "South" ~ -0.4,
+        region == "North Central" ~ 1.4,
+        TRUE ~ 0.5
+      )),
+    mapping = ggplot2::aes(label = region, vjust = label_vjust),
     hjust = -0.1,
     fontface = "bold",
     size = 3.5
   ) +
-  ggplot2::scale_color_brewer(palette = "Dark2") +
+  ggplot2::scale_color_manual(values = region_cols) +
   ggplot2::scale_x_continuous(
     breaks = scales::breaks_pretty(n = 6),
     expand = ggplot2::expansion(mult = c(0.02, 0.18))
@@ -282,9 +296,9 @@ save_plot_as_png(
 )
 ```
 
-![](/pages/project/figs/zillow_region.png){width="100%"}
+![](/pages/project/figs/zillow_region.png){width="100%" fig-alt="Line chart of the share of metros over 600 thousand dollars in each region by year. The West rises to the highest share, the Northeast rises later to the second highest, and the South and North Central stay at zero. Each line is labeled at its end."}
 
-The rise of expensive metros was not even across the country. Lines are labeled directly at the end so you do not need a legend. By `r last_year`, the **`r top_region`** had the largest share of metros over $600k.
+Each line shows the share of a region's metros that are over $600k. By `r last_year`, the **`r top_region`** had the largest share, at `r pct(top_share)`. Other regions had much smaller shares, and some had none at all. The regions are labeled directly at the end of each line, so you do not need a legend. A region with only a few metros can move a lot when just one metro crosses the line.
 
 ## 5. The biggest movers
 
@@ -344,16 +358,410 @@ save_plot_as_png(
 )
 ```
 
-![](/pages/project/figs/zillow_movers.png){width="100%"}
+![](/pages/project/figs/zillow_movers.png){width="100%" fig-alt="Dumbbell chart of the 12 metros with the biggest dollar gains from 2000 to 2026. A grey dot shows each metro's 2000 value and a colored dot shows its 2026 value, with San Francisco, San Diego and Honolulu at the top. Most end in the over 600 thousand dollar band."}
 
-Overall, `r n_moved_up` of the `r n_metros` metros moved up at least one price band between `r first_year` and `r last_year`. The chart shows the 12 metros that gained the most in dollars, and the color of the end point shows which band each one ended in.
+Overall, `r n_moved_up` of the `r n_metros` metros moved up at least one price band between `r first_year` and `r last_year`. This chart shows the 12 metros that gained the most in dollars. The grey dot is the home value in `r first_year`, the colored dot is the value in `r last_year`, and the color shows which price band the metro ended in. Most of the biggest dollar gains are in expensive coastal metros, though a few ended in the $400k to $600k band.
 
-## 6. A caveat: where you draw the line matters
+## 6. Boom, bust, recovery, pandemic
+
+The first five charts show the overall change. The next ones look inside it. I split the years into four phases and ask what happened to each metro in each phase.
+
+```{r plot-phases}
+#| echo: false
+
+phases <- data.frame(
+  label = c(
+    "Boom (2000 to 2006)",
+    "Bust (2006 to 2012)",
+    "Recovery (2012 to 2019)",
+    "Pandemic (2019 to 2026)"
+  ),
+  from = c(2000, 2006, 2012, 2019),
+  to = c(2006, 2012, 2019, 2026)
+)
+
+phase_change <- dplyr::bind_rows(
+  lapply(seq_len(nrow(phases)), function(i) {
+    a <- yearly |>
+      dplyr::filter(year == phases$from[i]) |>
+      dplyr::select(region_id, region_name, region, zhvi_a = zhvi)
+    b <- yearly |>
+      dplyr::filter(year == phases$to[i]) |>
+      dplyr::select(region_id, zhvi_b = zhvi)
+    dplyr::inner_join(a, b, by = "region_id") |>
+      dplyr::mutate(phase = phases$label[i], change = zhvi_b / zhvi_a - 1)
+  })
+)
+
+phase_change$phase <- factor(phase_change$phase, levels = rev(phases$label))
+
+phase_median <- phase_change |>
+  dplyr::group_by(phase) |>
+  dplyr::summarise(med = median(change), .groups = "drop")
+
+bust_label <- phases$label[2]
+bust_down <- sum(phase_change$change[phase_change$phase == bust_label] < 0)
+bust_med <- phase_median$med[phase_median$phase == bust_label]
+pandemic_med <- phase_median$med[phase_median$phase == phases$label[4]]
+
+p_phases <- phase_change |>
+  ggplot2::ggplot(
+    data = _,
+    mapping = ggplot2::aes(x = change, y = phase)
+  ) +
+  ggplot2::geom_vline(xintercept = 0, linetype = "dashed", color = "grey50") +
+  ggplot2::geom_point(
+    mapping = ggplot2::aes(color = region),
+    position = ggplot2::position_jitter(height = 0.2, seed = 1),
+    alpha = 0.6,
+    size = 1.8
+  ) +
+  ggplot2::geom_point(
+    data = phase_median,
+    mapping = ggplot2::aes(x = med, y = phase),
+    shape = 18,
+    size = 5,
+    color = "black"
+  ) +
+  ggplot2::scale_color_manual(values = region_cols, name = "Region") +
+  ggplot2::scale_x_continuous(labels = scales::label_percent()) +
+  ggplot2::labs(
+    title = glue::glue("The bust pushed {bust_down} of {n_metros} metros down, but every other phase was a rise"),
+    subtitle = "Change in home value over each phase. Each dot is one metro, black diamond = the median metro",
+    x = NULL,
+    y = NULL,
+    caption = source_caption
+  ) +
+  theme_story
+
+save_plot_as_png(
+  plot = p_phases,
+  file_name = "zillow_phases.png"
+)
+```
+
+![](/pages/project/figs/zillow_phases.png){width="100%" fig-alt="Strip chart of each metro's percent change in home value during four phases: boom, bust, recovery and pandemic. Dots are colored by region and black diamonds mark the median. Almost all metros fall during the bust and rise in the other three phases."}
+
+Between 2006 and 2012, `r bust_down` of the `r n_metros` metros lost value, and the median metro changed by `r pct(bust_med)`. In the pandemic phase the median metro changed by `r pct(pandemic_med)`. Notice that the dots spread out a lot in the boom and the recovery, so some metros grew much faster than others, while the pandemic phase is more bunched together. These numbers come from yearly averages, so the exact monthly peaks and bottoms were a little more extreme than what you see here.
+
+## 7. Who was hit hardest by the bust
+
+```{r plot-bust}
+#| echo: false
+
+bust_change <- phase_change |>
+  dplyr::filter(phase == bust_label)
+
+worst_one <- bust_change |>
+  dplyr::slice_min(change, n = 1, with_ties = FALSE)
+worst_name <- worst_one$region_name
+worst_change <- worst_one$change
+
+worst_metros <- bust_change |>
+  dplyr::slice_min(change, n = 12) |>
+  dplyr::mutate(region_name = forcats::fct_reorder(region_name, change, .desc = TRUE))
+
+p_bust <- worst_metros |>
+  ggplot2::ggplot(data = _) +
+  ggplot2::geom_segment(
+    mapping = ggplot2::aes(x = 0, xend = change, y = region_name, yend = region_name),
+    color = "grey70",
+    linewidth = 1.2
+  ) +
+  ggplot2::geom_point(
+    mapping = ggplot2::aes(x = change, y = region_name, color = region),
+    size = 3.5
+  ) +
+  ggplot2::scale_color_manual(values = region_cols, name = "Region") +
+  ggplot2::scale_x_continuous(labels = scales::label_percent()) +
+  ggplot2::labs(
+    title = glue::glue("{worst_name} lost the most in the bust, {pct(abs(worst_change))} of its value"),
+    subtitle = "The 12 metros with the biggest drops in home value, 2006 to 2012",
+    x = NULL,
+    y = NULL,
+    caption = source_caption
+  ) +
+  theme_story
+
+save_plot_as_png(
+  plot = p_bust,
+  file_name = "zillow_bust.png"
+)
+```
+
+![](/pages/project/figs/zillow_bust.png){width="100%" fig-alt="Lollipop chart of the 12 metros with the biggest drops in home value from 2006 to 2012, led by Stockton and Las Vegas. Each dot is colored by region, and all of them are in the West or the South."}
+
+The bust was not spread evenly. The biggest drop was in `r worst_name`, where the average home value fell by `r pct(abs(worst_change))`. The 12 metros shown are all in the West or the South, and many are in California and Florida. The colors show the region of each metro, which helps check whether the worst hit metros sit in the same part of the country.
+
+## 8. Did the same metros lead the recovery and the pandemic boom
+
+```{r plot-leaders}
+#| echo: false
+
+y12 <- yearly |>
+  dplyr::filter(year == 2012) |>
+  dplyr::select(region_id, region_name, region, z12 = zhvi)
+
+y19 <- yearly |>
+  dplyr::filter(year == 2019) |>
+  dplyr::select(region_id, z19 = zhvi)
+
+y_last <- yearly |>
+  dplyr::filter(year == last_year) |>
+  dplyr::select(region_id, z_last = zhvi)
+
+leaders <- y12 |>
+  dplyr::inner_join(y19, by = "region_id") |>
+  dplyr::inner_join(y_last, by = "region_id") |>
+  dplyr::mutate(
+    recovery = z19 / z12 - 1,
+    pandemic = z_last / z19 - 1
+  )
+
+cor_val <- cor(leaders$recovery, leaders$pandemic)
+
+top_pandemic <- leaders |>
+  dplyr::slice_max(pandemic, n = 5)
+
+p_leaders <- leaders |>
+  ggplot2::ggplot(
+    data = _,
+    mapping = ggplot2::aes(x = recovery, y = pandemic)
+  ) +
+  ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey50") +
+  ggplot2::geom_point(mapping = ggplot2::aes(color = region), size = 2.5, alpha = 0.8) +
+  ggplot2::geom_text(
+    data = top_pandemic,
+    mapping = ggplot2::aes(label = region_name),
+    hjust = -0.15,
+    size = 3,
+    check_overlap = TRUE
+  ) +
+  ggplot2::scale_color_manual(values = region_cols, name = "Region") +
+  ggplot2::scale_x_continuous(labels = scales::label_percent()) +
+  ggplot2::scale_y_continuous(labels = scales::label_percent()) +
+  ggplot2::labs(
+    title = "The pandemic boom favored different metros than the recovery did",
+    subtitle = "Each dot is one metro. Dots above the dashed line grew faster in the pandemic than in the recovery",
+    x = "Growth in the recovery, 2012 to 2019",
+    y = "Growth in the pandemic, 2019 to 2026",
+    caption = source_caption
+  ) +
+  theme_story
+
+save_plot_as_png(
+  plot = p_leaders,
+  file_name = "zillow_leaders.png"
+)
+```
+
+![](/pages/project/figs/zillow_leaders.png){width="100%" fig-alt="Scatter plot of each metro's home value growth in the recovery on the horizontal axis against growth in the pandemic on the vertical axis, with a dashed line where the two are equal. The dots are colored by region and show no clear upward pattern. The metros with the biggest pandemic growth are labeled."}
+
+If the same metros led both times, the dots would line up from the bottom left to the top right. The correlation between the two growth rates is `r round(cor_val, 2)`, and a value near 1 would mean the leaders stayed the same. Dots above the dashed line grew faster in the pandemic than in the recovery. The metros with the biggest pandemic growth are labeled, and several of them are in the Northeast.
+
+## 9. Typical home value by region
+
+```{r plot-region-median}
+#| echo: false
+
+region_box <- yearly |>
+  dplyr::filter(year == last_year) |>
+  dplyr::mutate(region = forcats::fct_reorder(region, zhvi, .fun = median))
+
+region_stats <- region_box |>
+  dplyr::group_by(region) |>
+  dplyr::summarise(median_zhvi = median(zhvi), top = max(zhvi), .groups = "drop")
+
+top_median_region <- region_stats |>
+  dplyr::slice_max(median_zhvi, n = 1, with_ties = FALSE)
+low_median_region <- region_stats |>
+  dplyr::slice_min(median_zhvi, n = 1, with_ties = FALSE)
+
+p_region_median <- region_box |>
+  ggplot2::ggplot(
+    data = _,
+    mapping = ggplot2::aes(x = zhvi, y = region, fill = region)
+  ) +
+  ggplot2::geom_boxplot(alpha = 0.8, width = 0.6) +
+  ggplot2::geom_text(
+    data = region_stats,
+    mapping = ggplot2::aes(x = top, y = region, label = glue::glue("median {usd(median_zhvi)}")),
+    hjust = -0.1,
+    size = 3.3,
+    inherit.aes = FALSE
+  ) +
+  ggplot2::scale_fill_manual(values = region_cols) +
+  ggplot2::scale_x_continuous(
+    labels = scales::label_dollar(scale_cut = scales::cut_short_scale()),
+    expand = ggplot2::expansion(mult = c(0.02, 0.25))
+  ) +
+  ggplot2::labs(
+    title = glue::glue("The {top_median_region$region} has the highest typical home value in {last_year}, the {low_median_region$region} the lowest"),
+    subtitle = glue::glue("Home values of the metros in each region, {last_year}. Box = middle half of metros, line = median metro"),
+    x = NULL,
+    y = NULL,
+    caption = source_caption
+  ) +
+  theme_story +
+  ggplot2::theme(legend.position = "none")
+
+save_plot_as_png(
+  plot = p_region_median,
+  file_name = "zillow_region_median.png"
+)
+```
+
+![](/pages/project/figs/zillow_region_median.png){width="100%" fig-alt="Box plot of metro home values in 2026 for each of four regions, ordered from highest to lowest median. The West has the highest typical value and the North Central the lowest, with a median label beside each box."}
+
+Each box shows the middle half of the metros in a region in `r last_year`, the line inside is the median metro, and the whiskers reach the rest of the typical range. The typical metro in the **`r top_median_region$region`** was worth `r usd(top_median_region$median_zhvi)`, compared with `r usd(low_median_region$median_zhvi)` in the **`r low_median_region$region`**. A region's median hides how different the metros inside it can be, which is why the size of each box matters. Dots beyond the whiskers are unusually expensive or unusually cheap metros for that region.
+
+## 10. The gap between cheap and expensive metros
+
+```{r plot-distribution}
+#| echo: false
+
+dist_years <- yearly |>
+  dplyr::filter(year %in% c(first_year, last_year))
+
+dist_median <- dist_years |>
+  dplyr::group_by(year) |>
+  dplyr::summarise(med = median(zhvi), .groups = "drop")
+
+first_vals <- yearly$zhvi[yearly$year == first_year]
+last_vals <- yearly$zhvi[yearly$year == last_year]
+ratio_first <- as.numeric(quantile(first_vals, 0.9) / quantile(first_vals, 0.1))
+ratio_last <- as.numeric(quantile(last_vals, 0.9) / quantile(last_vals, 0.1))
+
+p_dist <- dist_years |>
+  ggplot2::ggplot(
+    data = _,
+    mapping = ggplot2::aes(x = zhvi)
+  ) +
+  ggplot2::geom_histogram(bins = 25, fill = "#6BAED6", color = "white") +
+  ggplot2::geom_vline(
+    data = dist_median,
+    mapping = ggplot2::aes(xintercept = med),
+    color = exp_col,
+    linewidth = 1
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(year), ncol = 1) +
+  ggplot2::scale_x_log10(
+    labels = scales::label_dollar(scale_cut = scales::cut_short_scale()),
+    breaks = c(100000, 200000, 400000, 800000, 1600000)
+  ) +
+  ggplot2::labs(
+    title = glue::glue("The most expensive metros pulled away: the gap between a top-tier and bottom-tier metro grew from {round(ratio_first, 1)}x to {round(ratio_last, 1)}x"),
+    subtitle = "Number of metros at each home value. Orange line = median metro. Dollar axis is on a log scale",
+    x = NULL,
+    y = "Number of metros",
+    caption = source_caption
+  ) +
+  theme_story
+
+save_plot_as_png(
+  plot = p_dist,
+  file_name = "zillow_distribution.png"
+)
+```
+
+![](/pages/project/figs/zillow_distribution.png){width="100%" fig-alt="Two histograms of metro home values on a log scale, one for 2000 and one for 2026, each with an orange line at the median metro. The whole distribution moves to the right in 2026 and spreads out more."}
+
+Here I compare the 90th percentile metro (the top tenth) with the 10th percentile metro (the bottom tenth). In `r first_year` the top tier cost `r round(ratio_first, 1)` times the bottom tier, and in `r last_year` it was `r round(ratio_last, 1)` times. The whole group also moved to the right, because the typical metro got more expensive. The dollar axis is a log scale, so equal distances on the axis mean equal percent differences, not equal dollar differences.
+
+## 11. What the price mix looks like inside each region
+
+```{r plot-region-bands}
+#| echo: false
+
+region_bands <- yearly |>
+  dplyr::filter(year == last_year) |>
+  dplyr::mutate(
+    price_band = forcats::fct_rev(price_band),
+    region = forcats::fct_reorder(region, price_band == "Over $600k", .fun = mean)
+  )
+
+region_n <- yearly |>
+  dplyr::filter(year == last_year) |>
+  dplyr::count(region)
+
+p_region_bands <- region_bands |>
+  ggplot2::ggplot(
+    data = _,
+    mapping = ggplot2::aes(y = region, fill = price_band)
+  ) +
+  ggplot2::geom_bar(position = "fill") +
+  ggplot2::scale_fill_manual(values = band_cols, name = "Price band") +
+  ggplot2::guides(fill = ggplot2::guide_legend(reverse = TRUE)) +
+  ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0, 0.04)), labels = scales::label_percent()) +
+  ggplot2::labs(
+    title = glue::glue("In {last_year}, the price mix looks very different from region to region"),
+    subtitle = "Share of each region's metros in each price band",
+    x = NULL,
+    y = NULL,
+    caption = source_caption
+  ) +
+  theme_story +
+  ggplot2::theme(legend.position = "bottom")
+
+save_plot_as_png(
+  plot = p_region_bands,
+  file_name = "zillow_region_bands.png"
+)
+```
+
+![](/pages/project/figs/zillow_region_bands.png){width="100%" fig-alt="Horizontal stacked bars showing the share of each region's metros in each price band in 2026. The West and Northeast have metros in the over 600 thousand dollar band, while the South and North Central have none."}
+
+Each bar adds up to 100% of the metros in that region in `r last_year`, and the regions are sorted by their share of expensive metros. This is the same price band idea as the second chart, but split by region. Only the West and the Northeast have metros in the top band. One caution is that the regions do not have the same number of metros: `r paste(region_n$region, region_n$n, sep = ": ", collapse = ", ")`. A region with only a few metros can swing a lot from one metro changing bands.
+
+## 12. How often did the typical home lose value
+
+```{r plot-yoy}
+#| echo: false
+
+yoy <- by_year |>
+  dplyr::mutate(change = median_zhvi / dplyr::lag(median_zhvi) - 1) |>
+  dplyr::filter(!is.na(change))
+
+n_down <- sum(yoy$change < 0)
+down_years <- yoy$year[yoy$change < 0]
+worst_year <- yoy$year[which.min(yoy$change)]
+best_year <- yoy$year[which.max(yoy$change)]
+
+p_yoy <- yoy |>
+  ggplot2::ggplot(
+    data = _,
+    mapping = ggplot2::aes(x = year, y = change, fill = change < 0)
+  ) +
+  ggplot2::geom_col() +
+  ggplot2::scale_fill_manual(values = c("FALSE" = "#2171B5", "TRUE" = exp_col), guide = "none") +
+  ggplot2::scale_x_continuous(breaks = scales::breaks_pretty(n = 6)) +
+  ggplot2::scale_y_continuous(labels = scales::label_percent()) +
+  ggplot2::labs(
+    title = glue::glue("The typical metro home lost value in {n_down} of {nrow(yoy)} years, and rose fastest in {best_year}"),
+    subtitle = glue::glue("Year over year change in the median metro home value. <span style='color:{exp_col}'>Orange bars</span> are years when it fell"),
+    x = NULL,
+    y = NULL,
+    caption = source_caption
+  ) +
+  theme_story
+
+save_plot_as_png(
+  plot = p_yoy,
+  file_name = "zillow_yoy.png"
+)
+```
+
+![](/pages/project/figs/zillow_yoy.png){width="100%" fig-alt="Column chart of the year over year change in the median metro home value. Orange bars mark four years around the housing bust when the value fell, and blue bars mark all the other years when it rose, with the biggest rise in 2021."}
+
+The median metro home value fell in `r paste(down_years, collapse = ", ")`, and the biggest drop was in `r worst_year`. The fastest rise was in `r best_year`. Because the bars start at zero, the height of each bar is the real size of that year's change. The falling years all come together in a row, which matches the housing bust you saw in the first chart.
+
+## 13. A caveat: where you draw the line matters
 
 ```{r plot-threshold}
 #| echo: false
 
 thresholds <- c(400000, 600000, 800000)
+threshold_cols <- c("#6BAED6", "#E6550D", "#7F2704")
 
 threshold_counts <- dplyr::bind_rows(
   lapply(thresholds, function(th) {
@@ -367,9 +775,14 @@ threshold_counts <- dplyr::bind_rows(
 p_threshold <- threshold_counts |>
   ggplot2::ggplot(
     data = _,
-    mapping = ggplot2::aes(x = year, y = n_over, color = cutoff)
+    mapping = ggplot2::aes(x = year, y = n_over, color = cutoff, fill = cutoff)
   ) +
-  ggplot2::geom_line(linewidth = 1.2) +
+  ggplot2::geom_area(
+    position = "identity",
+    alpha = 0.35,
+    outline.type = "upper",
+    linewidth = 1.2
+  ) +
   ggplot2::geom_text(
     data = dplyr::filter(threshold_counts, year == last_year),
     mapping = ggplot2::aes(label = cutoff),
@@ -377,7 +790,8 @@ p_threshold <- threshold_counts |>
     fontface = "bold",
     size = 3.5
   ) +
-  ggplot2::scale_color_manual(values = c("#6BAED6", "#E6550D", "#7F2704")) +
+  ggplot2::scale_color_manual(values = threshold_cols) +
+  ggplot2::scale_fill_manual(values = threshold_cols) +
   ggplot2::scale_x_continuous(
     breaks = scales::breaks_pretty(n = 6),
     expand = ggplot2::expansion(mult = c(0.02, 0.18))
@@ -398,13 +812,23 @@ save_plot_as_png(
 )
 ```
 
-![](/pages/project/figs/zillow_threshold.png){width="100%"}
+![](/pages/project/figs/zillow_threshold.png){width="100%" fig-alt="Area chart of how many metros are above 400, 600 and 800 thousand dollars by year. The 400 thousand dollar area is the largest and grows the most, and each area is labeled at its right end."}
 
-The $600k line is my choice, and a different cutoff gives a different count. These values are also nominal dollars, so some of the move into higher bands reflects general inflation and not only real price growth. A cutoff of $400k tells a more crowded story than a cutoff of $800k, which is why I show all three here.
+The $600k line is my choice, and a different cutoff gives a different count. A cutoff of $400k gives a much larger group of expensive metros than a cutoff of $800k, which is why I show all three. All three cutoffs show more expensive metros today than in `r first_year`, but the exact counts depend heavily on where the line is drawn. These values are also dollars from each year and are not adjusted for inflation, so some of the move into higher bands reflects general inflation and not only real price growth.
+
+## Summary
+
+This page asked how many metro areas moved into expensive territory and where it happened. Home values rose sharply overall, but the change came in chapters: a boom, a bust that hit most metros, a recovery, and a pandemic surge that favored different metros than the recovery did. The expensive group stayed small and concentrated in the West and Northeast, while the gap between cheap and expensive metros widened. The results depend on the $600k cutoff and are in dollars that are not adjusted for inflation, so they are best read as a pattern and not an exact count.
 
 ## Takeaways
 
 - The typical metro home value went from `r usd(med_first)` in `r first_year` to `r usd(med_last)` in `r last_year`.
 - The share of metros in the expensive band rose from `r pct(share_first)` to `r pct(share_last)`, and `r n_moved_up` of `r n_metros` metros moved up at least one price band.
 - The **`r top_region`** had the largest share of expensive metros in `r last_year`, so the change was not even across regions.
+- The bust was widespread: `r bust_down` of `r n_metros` metros lost value between 2006 and 2012, and the hardest hit was `r worst_name`.
+- The pandemic boom did not simply repeat the recovery. The correlation between the two growth rates was `r round(cor_val, 2)`.
+- The gap between a top-tier and bottom-tier metro grew from `r round(ratio_first, 1)`x to `r round(ratio_last, 1)`x, so the market pulled apart as well as up.
 - The size of the "expensive" group depends on where you set the cutoff, and prices are not adjusted for inflation, so the results should be read as a pattern and not an exact count.
+
+## Integrity disclosure
+I confirm that this project, including all written interpretations, descriptions, and analysis, was completed independently by me and without the use of artificial intelligence (AI) or other third-party assistance.

@@ -157,41 +157,81 @@ ul.task-list li input[type="checkbox"] {
 <!-- STORY BELOW -->
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">The question</h2>
-<p>Over the past two decades, U.S. home values went through a boom, a crash, a slow recovery, and a pandemic surge. This page asks a simple question: <strong>how many metro areas have moved into “expensive” territory, and where did it happen?</strong></p>
+<p>Over the past two decades, U.S. home values went through a boom, a crash, a slow recovery, and a pandemic surge. This page asks a simple question: <strong>how many metro areas have moved into “expensive” territory, and where did it happen?</strong> It then looks inside that change: which periods mattered most, which metros were hit hardest, and whether the gap between cheap and expensive metros got wider.</p>
 </section>
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The data</h2>
-<p>I use Zillow’s Home Value Index (ZHVI), which estimates the typical home value in each metro area each month. The data covers 90 metros from 2000 to 2026. I average each metro’s monthly values within a year and sort every metro-year into one of four price bands: under $200k, $200k to $400k, $400k to $600k, and over $600k. I call the top band “expensive.”</p>
+<p>I use Zillow’s Home Value Index (ZHVI), which estimates the typical home value in each metro area each month. The data covers 90 metros from 2000 to 2026. I average each metro’s monthly values within a year and sort every metro-year into one of four price bands: under $200k, $200k to $400k, $400k to $600k, and over $600k. I call the top band “expensive.” Region colors come from the Okabe-Ito palette, which is colorblind-safe.</p>
 </section>
 <section id="the-typical-metro-home" class="level2">
 <h2 class="anchored" data-anchor-id="the-typical-metro-home">1. The typical metro home</h2>
-<p><img src="../../pages/project/figs/zillow_median.png" class="img-fluid" style="width:100.0%"></p>
-<p>The typical metro home value rose from $129K to $363K. The shaded bands mark the housing bust and the pandemic boom, the two periods that shaped the rest of this story.</p>
+<p><img src="../../pages/project/figs/zillow_median.png" class="img-fluid" style="width:100.0%" alt="Line chart of the median metro home value by year. The line rises until about 2007, falls during the housing bust, then rises again and jumps steeply during the pandemic boom. The bust and pandemic years are shaded grey."></p>
+<p>The typical metro home value rose from $129K in 2000 to $363K in 2026. The line climbs until about 2007, falls during the housing bust, and then climbs again, with a steep jump during the pandemic boom. The shaded bands mark those two periods, which shape the rest of this story. These are dollars from each year and are not adjusted for inflation, so part of the rise is just prices going up in general.</p>
 </section>
 <section id="a-shifting-mix" class="level2">
 <h2 class="anchored" data-anchor-id="a-shifting-mix">2. A shifting mix</h2>
-<p><img src="../../pages/project/figs/zillow_composition.png" class="img-fluid" style="width:100.0%"></p>
-<p>Each column adds up to 100% of metros. In 2000, 0% of metros were in the top band. By 2026, that share was 9%. Watching the orange layer grow, and the lighter blue layers shrink, is the clearest picture of the change in composition.</p>
+<p><img src="../../pages/project/figs/zillow_composition.png" class="img-fluid" style="width:100.0%" alt="Stacked column chart showing the share of metros in each of four price bands by year. The cheapest band shrinks a lot over time, and the over 600 thousand dollar band grows from nothing to a small share by 2026."></p>
+<p>Each column adds up to 100% of the metros, and each color is a price band. In 2000, 0% of metros were in the top band, and by 2026 that share was 9%. Over the same years the lightest blue layer, the cheapest metros, shrank a lot. Watching the orange layer grow and the light blue layer shrink is the clearest picture of how the mix of metros changed.</p>
 </section>
 <section id="how-many-metros-crossed-600k" class="level2">
 <h2 class="anchored" data-anchor-id="how-many-metros-crossed-600k">3. How many metros crossed $600k</h2>
-<p><img src="../../pages/project/figs/zillow_count.png" class="img-fluid" style="width:100.0%"></p>
-<p>In raw counts, 0 metros were over $600k in 2000 and 8 were by 2026. Looking at the line, you can see when the group of expensive metros grew fastest, and whether the bust and the pandemic boom moved it.</p>
+<p><img src="../../pages/project/figs/zillow_count.png" class="img-fluid" style="width:100.0%" alt="Column chart of how many metros had an average home value over 600 thousand dollars each year. The count is zero or very small until the mid 2010s, with a small bump in the mid 2000s, and then rises to a small number by 2026."></p>
+<p>This chart counts how many of the 90 metros had an average home value over $600k in each year. There were 0 in 2000 and 8 by 2026. The count briefly rose in the mid 2000s, dropped back to zero after the bust, and then grew again after the mid 2010s. This is a small number compared with all 90 metros, so the story is about a few places pulling ahead and not about the whole country.</p>
 </section>
 <section id="where-it-happened" class="level2">
 <h2 class="anchored" data-anchor-id="where-it-happened">4. Where it happened</h2>
-<p><img src="../../pages/project/figs/zillow_region.png" class="img-fluid" style="width:100.0%"></p>
-<p>The rise of expensive metros was not even across the country. Lines are labeled directly at the end so you do not need a legend. By 2026, the <strong>West</strong> had the largest share of metros over $600k.</p>
+<p><img src="../../pages/project/figs/zillow_region.png" class="img-fluid" style="width:100.0%" alt="Line chart of the share of metros over 600 thousand dollars in each region by year. The West rises to the highest share, the Northeast rises later to the second highest, and the South and North Central stay at zero. Each line is labeled at its end."></p>
+<p>Each line shows the share of a region’s metros that are over $600k. By 2026, the <strong>West</strong> had the largest share, at 25%. Other regions had much smaller shares, and some had none at all. The regions are labeled directly at the end of each line, so you do not need a legend. A region with only a few metros can move a lot when just one metro crosses the line.</p>
 </section>
 <section id="the-biggest-movers" class="level2">
 <h2 class="anchored" data-anchor-id="the-biggest-movers">5. The biggest movers</h2>
-<p><img src="../../pages/project/figs/zillow_movers.png" class="img-fluid" style="width:100.0%"></p>
-<p>Overall, 90 of the 90 metros moved up at least one price band between 2000 and 2026. The chart shows the 12 metros that gained the most in dollars, and the color of the end point shows which band each one ended in.</p>
+<p><img src="../../pages/project/figs/zillow_movers.png" class="img-fluid" style="width:100.0%" alt="Dumbbell chart of the 12 metros with the biggest dollar gains from 2000 to 2026. A grey dot shows each metro's 2000 value and a colored dot shows its 2026 value, with San Francisco, San Diego and Honolulu at the top. Most end in the over 600 thousand dollar band."></p>
+<p>Overall, 90 of the 90 metros moved up at least one price band between 2000 and 2026. This chart shows the 12 metros that gained the most in dollars. The grey dot is the home value in 2000, the colored dot is the value in 2026, and the color shows which price band the metro ended in. Most of the biggest dollar gains are in expensive coastal metros, though a few ended in the $400k to $600k band.</p>
+</section>
+<section id="boom-bust-recovery-pandemic" class="level2">
+<h2 class="anchored" data-anchor-id="boom-bust-recovery-pandemic">6. Boom, bust, recovery, pandemic</h2>
+<p>The first five charts show the overall change. The next ones look inside it. I split the years into four phases and ask what happened to each metro in each phase.</p>
+<p><img src="../../pages/project/figs/zillow_phases.png" class="img-fluid" style="width:100.0%" alt="Strip chart of each metro's percent change in home value during four phases: boom, bust, recovery and pandemic. Dots are colored by region and black diamonds mark the median. Almost all metros fall during the bust and rise in the other three phases."></p>
+<p>Between 2006 and 2012, 83 of the 90 metros lost value, and the median metro changed by -16%. In the pandemic phase the median metro changed by 53%. Notice that the dots spread out a lot in the boom and the recovery, so some metros grew much faster than others, while the pandemic phase is more bunched together. These numbers come from yearly averages, so the exact monthly peaks and bottoms were a little more extreme than what you see here.</p>
+</section>
+<section id="who-was-hit-hardest-by-the-bust" class="level2">
+<h2 class="anchored" data-anchor-id="who-was-hit-hardest-by-the-bust">7. Who was hit hardest by the bust</h2>
+<p><img src="../../pages/project/figs/zillow_bust.png" class="img-fluid" style="width:100.0%" alt="Lollipop chart of the 12 metros with the biggest drops in home value from 2006 to 2012, led by Stockton and Las Vegas. Each dot is colored by region, and all of them are in the West or the South."></p>
+<p>The bust was not spread evenly. The biggest drop was in Stockton, CA, where the average home value fell by 62%. The 12 metros shown are all in the West or the South, and many are in California and Florida. The colors show the region of each metro, which helps check whether the worst hit metros sit in the same part of the country.</p>
+</section>
+<section id="did-the-same-metros-lead-the-recovery-and-the-pandemic-boom" class="level2">
+<h2 class="anchored" data-anchor-id="did-the-same-metros-lead-the-recovery-and-the-pandemic-boom">8. Did the same metros lead the recovery and the pandemic boom</h2>
+<p><img src="../../pages/project/figs/zillow_leaders.png" class="img-fluid" style="width:100.0%" alt="Scatter plot of each metro's home value growth in the recovery on the horizontal axis against growth in the pandemic on the vertical axis, with a dashed line where the two are equal. The dots are colored by region and show no clear upward pattern. The metros with the biggest pandemic growth are labeled."></p>
+<p>If the same metros led both times, the dots would line up from the bottom left to the top right. The correlation between the two growth rates is -0.29, and a value near 1 would mean the leaders stayed the same. Dots above the dashed line grew faster in the pandemic than in the recovery. The metros with the biggest pandemic growth are labeled, and several of them are in the Northeast.</p>
+</section>
+<section id="typical-home-value-by-region" class="level2">
+<h2 class="anchored" data-anchor-id="typical-home-value-by-region">9. Typical home value by region</h2>
+<p><img src="../../pages/project/figs/zillow_region_median.png" class="img-fluid" style="width:100.0%" alt="Box plot of metro home values in 2026 for each of four regions, ordered from highest to lowest median. The West has the highest typical value and the North Central the lowest, with a median label beside each box."></p>
+<p>Each box shows the middle half of the metros in a region in 2026, the line inside is the median metro, and the whiskers reach the rest of the typical range. The typical metro in the <strong>West</strong> was worth $532K, compared with $304K in the <strong>North Central</strong>. A region’s median hides how different the metros inside it can be, which is why the size of each box matters. Dots beyond the whiskers are unusually expensive or unusually cheap metros for that region.</p>
+</section>
+<section id="the-gap-between-cheap-and-expensive-metros" class="level2">
+<h2 class="anchored" data-anchor-id="the-gap-between-cheap-and-expensive-metros">10. The gap between cheap and expensive metros</h2>
+<p><img src="../../pages/project/figs/zillow_distribution.png" class="img-fluid" style="width:100.0%" alt="Two histograms of metro home values on a log scale, one for 2000 and one for 2026, each with an orange line at the median metro. The whole distribution moves to the right in 2026 and spreads out more."></p>
+<p>Here I compare the 90th percentile metro (the top tenth) with the 10th percentile metro (the bottom tenth). In 2000 the top tier cost 1.9 times the bottom tier, and in 2026 it was 2.3 times. The whole group also moved to the right, because the typical metro got more expensive. The dollar axis is a log scale, so equal distances on the axis mean equal percent differences, not equal dollar differences.</p>
+</section>
+<section id="what-the-price-mix-looks-like-inside-each-region" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-price-mix-looks-like-inside-each-region">11. What the price mix looks like inside each region</h2>
+<p><img src="../../pages/project/figs/zillow_region_bands.png" class="img-fluid" style="width:100.0%" alt="Horizontal stacked bars showing the share of each region's metros in each price band in 2026. The West and Northeast have metros in the over 600 thousand dollar band, while the South and North Central have none."></p>
+<p>Each bar adds up to 100% of the metros in that region in 2026, and the regions are sorted by their share of expensive metros. This is the same price band idea as the second chart, but split by region. Only the West and the Northeast have metros in the top band. One caution is that the regions do not have the same number of metros: North Central: 17, Northeast: 16, South: 37, West: 20. A region with only a few metros can swing a lot from one metro changing bands.</p>
+</section>
+<section id="how-often-did-the-typical-home-lose-value" class="level2">
+<h2 class="anchored" data-anchor-id="how-often-did-the-typical-home-lose-value">12. How often did the typical home lose value</h2>
+<p><img src="../../pages/project/figs/zillow_yoy.png" class="img-fluid" style="width:100.0%" alt="Column chart of the year over year change in the median metro home value. Orange bars mark four years around the housing bust when the value fell, and blue bars mark all the other years when it rose, with the biggest rise in 2021."></p>
+<p>The median metro home value fell in 2008, 2009, 2010, 2011, and the biggest drop was in 2009. The fastest rise was in 2021. Because the bars start at zero, the height of each bar is the real size of that year’s change. The falling years all come together in a row, which matches the housing bust you saw in the first chart.</p>
 </section>
 <section id="a-caveat-where-you-draw-the-line-matters" class="level2">
-<h2 class="anchored" data-anchor-id="a-caveat-where-you-draw-the-line-matters">6. A caveat: where you draw the line matters</h2>
-<p><img src="../../pages/project/figs/zillow_threshold.png" class="img-fluid" style="width:100.0%"></p>
-<p>The $600k line is my choice, and a different cutoff gives a different count. These values are also nominal dollars, so some of the move into higher bands reflects general inflation and not only real price growth. A cutoff of $400k tells a more crowded story than a cutoff of $800k, which is why I show all three here.</p>
+<h2 class="anchored" data-anchor-id="a-caveat-where-you-draw-the-line-matters">13. A caveat: where you draw the line matters</h2>
+<p><img src="../../pages/project/figs/zillow_threshold.png" class="img-fluid" style="width:100.0%" alt="Area chart of how many metros are above 400, 600 and 800 thousand dollars by year. The 400 thousand dollar area is the largest and grows the most, and each area is labeled at its right end."></p>
+<p>The $600k line is my choice, and a different cutoff gives a different count. A cutoff of $400k gives a much larger group of expensive metros than a cutoff of $800k, which is why I show all three. All three cutoffs show more expensive metros today than in 2000, but the exact counts depend heavily on where the line is drawn. These values are also dollars from each year and are not adjusted for inflation, so some of the move into higher bands reflects general inflation and not only real price growth.</p>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>This page asked how many metro areas moved into expensive territory and where it happened. Home values rose sharply overall, but the change came in chapters: a boom, a bust that hit most metros, a recovery, and a pandemic surge that favored different metros than the recovery did. The expensive group stayed small and concentrated in the West and Northeast, while the gap between cheap and expensive metros widened. The results depend on the $600k cutoff and are in dollars that are not adjusted for inflation, so they are best read as a pattern and not an exact count.</p>
 </section>
 <section id="takeaways" class="level2">
 <h2 class="anchored" data-anchor-id="takeaways">Takeaways</h2>
@@ -199,8 +239,15 @@ ul.task-list li input[type="checkbox"] {
 <li>The typical metro home value went from $129K in 2000 to $363K in 2026.</li>
 <li>The share of metros in the expensive band rose from 0% to 9%, and 90 of 90 metros moved up at least one price band.</li>
 <li>The <strong>West</strong> had the largest share of expensive metros in 2026, so the change was not even across regions.</li>
+<li>The bust was widespread: 83 of 90 metros lost value between 2006 and 2012, and the hardest hit was Stockton, CA.</li>
+<li>The pandemic boom did not simply repeat the recovery. The correlation between the two growth rates was -0.29.</li>
+<li>The gap between a top-tier and bottom-tier metro grew from 1.9x to 2.3x, so the market pulled apart as well as up.</li>
 <li>The size of the “expensive” group depends on where you set the cutoff, and prices are not adjusted for inflation, so the results should be read as a pattern and not an exact count.</li>
 </ul>
+</section>
+<section id="integrity-disclosure" class="level2">
+<h2 class="anchored" data-anchor-id="integrity-disclosure">Integrity disclosure</h2>
+<p>I confirm that this project, including all written interpretations, descriptions, and analysis, was completed independently by me and without the use of artificial intelligence (AI) or other third-party assistance.</p>
 
 
 </section>

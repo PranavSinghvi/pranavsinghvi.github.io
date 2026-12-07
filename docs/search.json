@@ -4,70 +4,133 @@
     "href": "pages/project/page01.html",
     "title": "How Have U.S. Metro Home Prices Changed?",
     "section": "",
-    "text": "Over the past two decades, U.S. home values went through a boom, a crash, a slow recovery, and a pandemic surge. This page asks a simple question: how many metro areas have moved into “expensive” territory, and where did it happen?"
+    "text": "Over the past two decades, U.S. home values went through a boom, a crash, a slow recovery, and a pandemic surge. This page asks a simple question: how many metro areas have moved into “expensive” territory, and where did it happen? It then looks inside that change: which periods mattered most, which metros were hit hardest, and whether the gap between cheap and expensive metros got wider."
   },
   {
     "objectID": "pages/project/page01.html#the-question",
     "href": "pages/project/page01.html#the-question",
     "title": "How Have U.S. Metro Home Prices Changed?",
     "section": "",
-    "text": "Over the past two decades, U.S. home values went through a boom, a crash, a slow recovery, and a pandemic surge. This page asks a simple question: how many metro areas have moved into “expensive” territory, and where did it happen?"
+    "text": "Over the past two decades, U.S. home values went through a boom, a crash, a slow recovery, and a pandemic surge. This page asks a simple question: how many metro areas have moved into “expensive” territory, and where did it happen? It then looks inside that change: which periods mattered most, which metros were hit hardest, and whether the gap between cheap and expensive metros got wider."
   },
   {
     "objectID": "pages/project/page01.html#the-data",
     "href": "pages/project/page01.html#the-data",
     "title": "How Have U.S. Metro Home Prices Changed?",
     "section": "The data",
-    "text": "The data\nI use Zillow’s Home Value Index (ZHVI), which estimates the typical home value in each metro area each month. The data covers 90 metros from 2000 to 2026. I average each metro’s monthly values within a year and sort every metro-year into one of four price bands: under $200k, $200k to $400k, $400k to $600k, and over $600k. I call the top band “expensive.”"
+    "text": "The data\nI use Zillow’s Home Value Index (ZHVI), which estimates the typical home value in each metro area each month. The data covers 90 metros from 2000 to 2026. I average each metro’s monthly values within a year and sort every metro-year into one of four price bands: under $200k, $200k to $400k, $400k to $600k, and over $600k. I call the top band “expensive.” Region colors come from the Okabe-Ito palette, which is colorblind-safe."
   },
   {
     "objectID": "pages/project/page01.html#the-typical-metro-home",
     "href": "pages/project/page01.html#the-typical-metro-home",
     "title": "How Have U.S. Metro Home Prices Changed?",
     "section": "1. The typical metro home",
-    "text": "1. The typical metro home\n\nThe typical metro home value rose from $129K to $363K. The shaded bands mark the housing bust and the pandemic boom, the two periods that shaped the rest of this story."
+    "text": "1. The typical metro home\n\nThe typical metro home value rose from $129K in 2000 to $363K in 2026. The line climbs until about 2007, falls during the housing bust, and then climbs again, with a steep jump during the pandemic boom. The shaded bands mark those two periods, which shape the rest of this story. These are dollars from each year and are not adjusted for inflation, so part of the rise is just prices going up in general."
   },
   {
     "objectID": "pages/project/page01.html#a-shifting-mix",
     "href": "pages/project/page01.html#a-shifting-mix",
     "title": "How Have U.S. Metro Home Prices Changed?",
     "section": "2. A shifting mix",
-    "text": "2. A shifting mix\n\nEach column adds up to 100% of metros. In 2000, 0% of metros were in the top band. By 2026, that share was 9%. Watching the orange layer grow, and the lighter blue layers shrink, is the clearest picture of the change in composition."
+    "text": "2. A shifting mix\n\nEach column adds up to 100% of the metros, and each color is a price band. In 2000, 0% of metros were in the top band, and by 2026 that share was 9%. Over the same years the lightest blue layer, the cheapest metros, shrank a lot. Watching the orange layer grow and the light blue layer shrink is the clearest picture of how the mix of metros changed."
   },
   {
     "objectID": "pages/project/page01.html#how-many-metros-crossed-600k",
     "href": "pages/project/page01.html#how-many-metros-crossed-600k",
     "title": "How Have U.S. Metro Home Prices Changed?",
     "section": "3. How many metros crossed $600k",
-    "text": "3. How many metros crossed $600k\n\nIn raw counts, 0 metros were over $600k in 2000 and 8 were by 2026. Looking at the line, you can see when the group of expensive metros grew fastest, and whether the bust and the pandemic boom moved it."
+    "text": "3. How many metros crossed $600k\n\nThis chart counts how many of the 90 metros had an average home value over $600k in each year. There were 0 in 2000 and 8 by 2026. The count briefly rose in the mid 2000s, dropped back to zero after the bust, and then grew again after the mid 2010s. This is a small number compared with all 90 metros, so the story is about a few places pulling ahead and not about the whole country."
   },
   {
     "objectID": "pages/project/page01.html#where-it-happened",
     "href": "pages/project/page01.html#where-it-happened",
     "title": "How Have U.S. Metro Home Prices Changed?",
     "section": "4. Where it happened",
-    "text": "4. Where it happened\n\nThe rise of expensive metros was not even across the country. Lines are labeled directly at the end so you do not need a legend. By 2026, the West had the largest share of metros over $600k."
+    "text": "4. Where it happened\n\nEach line shows the share of a region’s metros that are over $600k. By 2026, the West had the largest share, at 25%. Other regions had much smaller shares, and some had none at all. The regions are labeled directly at the end of each line, so you do not need a legend. A region with only a few metros can move a lot when just one metro crosses the line."
   },
   {
     "objectID": "pages/project/page01.html#the-biggest-movers",
     "href": "pages/project/page01.html#the-biggest-movers",
     "title": "How Have U.S. Metro Home Prices Changed?",
     "section": "5. The biggest movers",
-    "text": "5. The biggest movers\n\nOverall, 90 of the 90 metros moved up at least one price band between 2000 and 2026. The chart shows the 12 metros that gained the most in dollars, and the color of the end point shows which band each one ended in."
+    "text": "5. The biggest movers\n\nOverall, 90 of the 90 metros moved up at least one price band between 2000 and 2026. This chart shows the 12 metros that gained the most in dollars. The grey dot is the home value in 2000, the colored dot is the value in 2026, and the color shows which price band the metro ended in. Most of the biggest dollar gains are in expensive coastal metros, though a few ended in the $400k to $600k band."
+  },
+  {
+    "objectID": "pages/project/page01.html#boom-bust-recovery-pandemic",
+    "href": "pages/project/page01.html#boom-bust-recovery-pandemic",
+    "title": "How Have U.S. Metro Home Prices Changed?",
+    "section": "6. Boom, bust, recovery, pandemic",
+    "text": "6. Boom, bust, recovery, pandemic\nThe first five charts show the overall change. The next ones look inside it. I split the years into four phases and ask what happened to each metro in each phase.\n\nBetween 2006 and 2012, 83 of the 90 metros lost value, and the median metro changed by -16%. In the pandemic phase the median metro changed by 53%. Notice that the dots spread out a lot in the boom and the recovery, so some metros grew much faster than others, while the pandemic phase is more bunched together. These numbers come from yearly averages, so the exact monthly peaks and bottoms were a little more extreme than what you see here."
+  },
+  {
+    "objectID": "pages/project/page01.html#who-was-hit-hardest-by-the-bust",
+    "href": "pages/project/page01.html#who-was-hit-hardest-by-the-bust",
+    "title": "How Have U.S. Metro Home Prices Changed?",
+    "section": "7. Who was hit hardest by the bust",
+    "text": "7. Who was hit hardest by the bust\n\nThe bust was not spread evenly. The biggest drop was in Stockton, CA, where the average home value fell by 62%. The 12 metros shown are all in the West or the South, and many are in California and Florida. The colors show the region of each metro, which helps check whether the worst hit metros sit in the same part of the country."
+  },
+  {
+    "objectID": "pages/project/page01.html#did-the-same-metros-lead-the-recovery-and-the-pandemic-boom",
+    "href": "pages/project/page01.html#did-the-same-metros-lead-the-recovery-and-the-pandemic-boom",
+    "title": "How Have U.S. Metro Home Prices Changed?",
+    "section": "8. Did the same metros lead the recovery and the pandemic boom",
+    "text": "8. Did the same metros lead the recovery and the pandemic boom\n\nIf the same metros led both times, the dots would line up from the bottom left to the top right. The correlation between the two growth rates is -0.29, and a value near 1 would mean the leaders stayed the same. Dots above the dashed line grew faster in the pandemic than in the recovery. The metros with the biggest pandemic growth are labeled, and several of them are in the Northeast."
+  },
+  {
+    "objectID": "pages/project/page01.html#typical-home-value-by-region",
+    "href": "pages/project/page01.html#typical-home-value-by-region",
+    "title": "How Have U.S. Metro Home Prices Changed?",
+    "section": "9. Typical home value by region",
+    "text": "9. Typical home value by region\n\nEach box shows the middle half of the metros in a region in 2026, the line inside is the median metro, and the whiskers reach the rest of the typical range. The typical metro in the West was worth $532K, compared with $304K in the North Central. A region’s median hides how different the metros inside it can be, which is why the size of each box matters. Dots beyond the whiskers are unusually expensive or unusually cheap metros for that region."
+  },
+  {
+    "objectID": "pages/project/page01.html#the-gap-between-cheap-and-expensive-metros",
+    "href": "pages/project/page01.html#the-gap-between-cheap-and-expensive-metros",
+    "title": "How Have U.S. Metro Home Prices Changed?",
+    "section": "10. The gap between cheap and expensive metros",
+    "text": "10. The gap between cheap and expensive metros\n\nHere I compare the 90th percentile metro (the top tenth) with the 10th percentile metro (the bottom tenth). In 2000 the top tier cost 1.9 times the bottom tier, and in 2026 it was 2.3 times. The whole group also moved to the right, because the typical metro got more expensive. The dollar axis is a log scale, so equal distances on the axis mean equal percent differences, not equal dollar differences."
+  },
+  {
+    "objectID": "pages/project/page01.html#what-the-price-mix-looks-like-inside-each-region",
+    "href": "pages/project/page01.html#what-the-price-mix-looks-like-inside-each-region",
+    "title": "How Have U.S. Metro Home Prices Changed?",
+    "section": "11. What the price mix looks like inside each region",
+    "text": "11. What the price mix looks like inside each region\n\nEach bar adds up to 100% of the metros in that region in 2026, and the regions are sorted by their share of expensive metros. This is the same price band idea as the second chart, but split by region. Only the West and the Northeast have metros in the top band. One caution is that the regions do not have the same number of metros: North Central: 17, Northeast: 16, South: 37, West: 20. A region with only a few metros can swing a lot from one metro changing bands."
+  },
+  {
+    "objectID": "pages/project/page01.html#how-often-did-the-typical-home-lose-value",
+    "href": "pages/project/page01.html#how-often-did-the-typical-home-lose-value",
+    "title": "How Have U.S. Metro Home Prices Changed?",
+    "section": "12. How often did the typical home lose value",
+    "text": "12. How often did the typical home lose value\n\nThe median metro home value fell in 2008, 2009, 2010, 2011, and the biggest drop was in 2009. The fastest rise was in 2021. Because the bars start at zero, the height of each bar is the real size of that year’s change. The falling years all come together in a row, which matches the housing bust you saw in the first chart."
   },
   {
     "objectID": "pages/project/page01.html#a-caveat-where-you-draw-the-line-matters",
     "href": "pages/project/page01.html#a-caveat-where-you-draw-the-line-matters",
     "title": "How Have U.S. Metro Home Prices Changed?",
-    "section": "6. A caveat: where you draw the line matters",
-    "text": "6. A caveat: where you draw the line matters\n\nThe $600k line is my choice, and a different cutoff gives a different count. These values are also nominal dollars, so some of the move into higher bands reflects general inflation and not only real price growth. A cutoff of $400k tells a more crowded story than a cutoff of $800k, which is why I show all three here."
+    "section": "13. A caveat: where you draw the line matters",
+    "text": "13. A caveat: where you draw the line matters\n\nThe $600k line is my choice, and a different cutoff gives a different count. A cutoff of $400k gives a much larger group of expensive metros than a cutoff of $800k, which is why I show all three. All three cutoffs show more expensive metros today than in 2000, but the exact counts depend heavily on where the line is drawn. These values are also dollars from each year and are not adjusted for inflation, so some of the move into higher bands reflects general inflation and not only real price growth."
+  },
+  {
+    "objectID": "pages/project/page01.html#summary",
+    "href": "pages/project/page01.html#summary",
+    "title": "How Have U.S. Metro Home Prices Changed?",
+    "section": "Summary",
+    "text": "Summary\nThis page asked how many metro areas moved into expensive territory and where it happened. Home values rose sharply overall, but the change came in chapters: a boom, a bust that hit most metros, a recovery, and a pandemic surge that favored different metros than the recovery did. The expensive group stayed small and concentrated in the West and Northeast, while the gap between cheap and expensive metros widened. The results depend on the $600k cutoff and are in dollars that are not adjusted for inflation, so they are best read as a pattern and not an exact count."
   },
   {
     "objectID": "pages/project/page01.html#takeaways",
     "href": "pages/project/page01.html#takeaways",
     "title": "How Have U.S. Metro Home Prices Changed?",
     "section": "Takeaways",
-    "text": "Takeaways\n\nThe typical metro home value went from $129K in 2000 to $363K in 2026.\nThe share of metros in the expensive band rose from 0% to 9%, and 90 of 90 metros moved up at least one price band.\nThe West had the largest share of expensive metros in 2026, so the change was not even across regions.\nThe size of the “expensive” group depends on where you set the cutoff, and prices are not adjusted for inflation, so the results should be read as a pattern and not an exact count."
+    "text": "Takeaways\n\nThe typical metro home value went from $129K in 2000 to $363K in 2026.\nThe share of metros in the expensive band rose from 0% to 9%, and 90 of 90 metros moved up at least one price band.\nThe West had the largest share of expensive metros in 2026, so the change was not even across regions.\nThe bust was widespread: 83 of 90 metros lost value between 2006 and 2012, and the hardest hit was Stockton, CA.\nThe pandemic boom did not simply repeat the recovery. The correlation between the two growth rates was -0.29.\nThe gap between a top-tier and bottom-tier metro grew from 1.9x to 2.3x, so the market pulled apart as well as up.\nThe size of the “expensive” group depends on where you set the cutoff, and prices are not adjusted for inflation, so the results should be read as a pattern and not an exact count."
+  },
+  {
+    "objectID": "pages/project/page01.html#integrity-disclosure",
+    "href": "pages/project/page01.html#integrity-disclosure",
+    "title": "How Have U.S. Metro Home Prices Changed?",
+    "section": "Integrity disclosure",
+    "text": "Integrity disclosure\nI confirm that this project, including all written interpretations, descriptions, and analysis, was completed independently by me and without the use of artificial intelligence (AI) or other third-party assistance."
   },
   {
     "objectID": "resume.html",
